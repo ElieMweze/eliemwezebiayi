@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eliemweze.github.io/eliemwezebiayi/sitemap.xml

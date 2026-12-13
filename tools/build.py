@@ -357,12 +357,9 @@ KIND_BADGE = {"journal": '<span class="badge badge--journal">Journal article</sp
 
 
 def current_block(full=True):
-    c = CURRENT
     return f'''<article class="cur reveal">
-  <div class="cur__top"><span class="badge badge--new">In progress &middot; 2025&ndash;2027</span><span class="badge">MPhil thesis research</span></div>
-  <h3 class="cur__title">{c["topic"]}</h3>
-  <p class="cur__meta">{c["prog"]}<br />Supervisors: {c["sup"]}</p>
-  <p class="cur__sum" style="margin:0">This is ongoing, unpublished work. Details will be shared once the results are published.</p>
+  <div class="cur__top"><span class="badge badge--new">In progress &middot; 2025&ndash;2027</span></div>
+  <h3 class="cur__title" style="margin:0">{CURRENT["topic"]}</h3>
 </article>'''
 
 def esc(s):

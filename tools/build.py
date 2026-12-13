@@ -103,7 +103,7 @@ JSONLD = """<script type="application/ld+json">
     { "@type": "CollegeOrUniversity", "name": "University of Ghana" },
     { "@type": "CollegeOrUniversity", "name": "University of Kinshasa" }
   ],
-  "knowsAbout": ["Nuclear science and technology", "Reactor physics", "Reactor kinetics", "Neutronic analysis", "Nuclear reactor design", "Nuclear materials", "Monte Carlo neutron transport", "OpenMC", "MCNP5", "TRIGA Mark II reactor"]
+  "knowsAbout": ["Nuclear science and technology", "Reactor physics", "Reactor kinetics", "Neutronic analysis", "Nuclear reactor design", "Nuclear materials", "Monte Carlo neutron transport", "OpenMC", "MCNP", "TRIGA Mark II reactor"]
 }
 </script>"""
 
@@ -116,7 +116,7 @@ def head(title, desc, page):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content="{desc}" />
-<meta name="keywords" content="Elie Mweze Biayi, Elie Biayi Mweze, nuclear science and technology, reactor physics, reactor kinetics, neutronic analysis, reactor design, nuclear materials, TRICO II, TRIGA Mark II, OpenMC, MCNP5, Monte Carlo, criticality, keff, void reactivity coefficient, 235U enrichment, U-ZrH, University of Ghana, University of Kinshasa, AFRA, IAEA, IEEE NPSS" />
+<meta name="keywords" content="Elie Mweze Biayi, Elie Biayi Mweze, nuclear science and technology, reactor physics, reactor kinetics, neutronic analysis, reactor design, nuclear materials, TRICO II, TRIGA Mark II, OpenMC, MCNP, Monte Carlo, criticality, keff, void reactivity coefficient, 235U enrichment, U-ZrH, University of Ghana, University of Kinshasa, AFRA, IAEA, IEEE NPSS" />
 <meta name="author" content="Elie Mweze Biayi" />
 <meta name="theme-color" content="#0f2a47" />
 <link rel="canonical" href="{page}" />
@@ -167,7 +167,7 @@ FOOTER = f"""</main>
     <div class="footer__top">
       <div>
         <h4>Elie Mweze Biayi</h4>
-        <p>MPhil researcher in Nuclear Science &amp; Technology (University of Ghana) and AFRA/IAEA fellow. Reactor kinetics, neutronic analysis, reactor design and nuclear fuel materials &mdash; with OpenMC and MCNP5 on the TRICO&nbsp;II / TRIGA Mark&nbsp;II reactor.</p>
+        <p>MPhil researcher in Nuclear Science &amp; Technology (University of Ghana) and AFRA/IAEA fellow. Reactor kinetics, neutronic analysis, reactor design and nuclear fuel materials &mdash; with OpenMC and MCNP on the TRICO&nbsp;II / TRIGA Mark&nbsp;II reactor.</p>
       </div>
       <div>
         <h4>Explore</h4>
@@ -281,16 +281,16 @@ PUBS = [
 }"""),
   # ---------------- Academic theses ----------------
   dict(id="thesis-dea", sort="2025", group="thesis", kind="thesis", year="2025", when="DEA",
-       title="Influence of U-ZrH<sub>1.6</sub> Fuel Density on the Criticality Parameters of the TRICO II Reactor, Using MCNP5 and OpenMC",
+       title="Influence of U-ZrH<sub>1.6</sub> Fuel Density on the Criticality Parameters of the TRICO II Reactor, Using MCNP and OpenMC",
        authors=f"{ME} &middot; Supervisor: Prof. J. Muswema Lunguya",
        venue="Diploma of Advanced Studies (DEA) thesis, University of Kinshasa, 2025",
        abs="Quantifies how the density of the uranium&ndash;zirconium-hydride fuel shifts k<sub>eff</sub> and related criticality parameters, cross-checked with two independent Monte Carlo codes.",
        topics=["materials", "neutronics", "design"], links=[]),
   dict(id="thesis-bac5", sort="2020", group="thesis", kind="thesis", year="2020", when="Bac+5",
-       title="Modelling and Calculation of the Critical Parameters of the TRICO II Reactor with MCNP5, Validated Against an Empirical Formula",
+       title="Modelling and Calculation of the Critical Parameters of the TRICO II Reactor with MCNP, Validated Against an Empirical Formula",
        authors=f"{ME} &middot; Supervisor: Prof. J. Muswema Lunguya",
        venue="Bachelor&rsquo;s (Bac+5) thesis in Nuclear Chemistry, University of Kinshasa, 2020",
-       abs="A first full MCNP5 model of the reactor, with its computed critical parameters compared against an empirical reference.",
+       abs="A first full MCNP model of the reactor, with its computed critical parameters compared against an empirical reference.",
        topics=["neutronics", "design"], links=[]),
   # ---------------- II. Other collaborations ----------------
   dict(id="moringa", sort="2026-07-03", group="collab", kind="collab", year="2026", when="03 Jul",
@@ -343,10 +343,27 @@ PUBS = [
 }"""),
 ]
 
+
+CURRENT = dict(
+    topic="Monte Carlo neutronic analysis of the TRICO II research reactor",
+    prog="MPhil in Nuclear Sciences and Technology (Nuclear Engineering option), School of Nuclear and Allied Sciences, University of Ghana, 2025&ndash;2027",
+    sup="Dr. Emmanuel Kwesi Boafo (University of Ghana) &amp; Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa)",
+)
+
 KIND_BADGE = {"journal": '<span class="badge badge--journal">Journal article</span>',
               "preprint": '<span class="badge badge--preprint">Preprint</span>',
               "thesis": '<span class="badge badge--thesis">Thesis</span>',
               "collab": '<span class="badge badge--collab">Co-authored article</span>'}
+
+
+def current_block(full=True):
+    c = CURRENT
+    return f'''<article class="cur reveal">
+  <div class="cur__top"><span class="badge badge--new">In progress &middot; 2025&ndash;2027</span><span class="badge">MPhil thesis research</span></div>
+  <h3 class="cur__title">{c["topic"]}</h3>
+  <p class="cur__meta">{c["prog"]}<br />Supervisors: {c["sup"]}</p>
+  <p class="cur__sum" style="margin:0">This is ongoing, unpublished work. Details will be shared once the results are published.</p>
+</article>'''
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -393,7 +410,7 @@ N_PAPERS = N_JOURNAL + N_PREPRINT + N_COLLAB
 SEMINARS = [
   ("13 Jan 2025", "Neutron imaging", "How neutrons can &ldquo;see&rdquo; inside materials that X-rays cannot &mdash; principles and applications.", "Scientific seminar, Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique (CGEA), Kinshasa"),
   ("08 Aug 2024", "Start-up &amp; shutdown operations of TRICO&nbsp;II with OpenMC", "The operational study of the reactor and the simulation workflow behind it.", "University of Kinshasa &mdash; Nuclear Chemistry Unit"),
-  ("27 Feb 2024", "Verification &amp; validation of OpenMC and MCNP5", "Cross-checking two independent codes on a full 3D model of the CGEA/CREN-K TRIGA Mark&nbsp;II.", "University of Kinshasa &mdash; Nuclear Chemistry Unit"),
+  ("27 Feb 2024", "Verification &amp; validation of OpenMC and MCNP", "Cross-checking two independent codes on a full 3D model of the CGEA/CREN-K TRIGA Mark&nbsp;II.", "University of Kinshasa &mdash; Nuclear Chemistry Unit"),
   ("24 May 2023", "OpenMC: a panoramic overview &amp; first simulation", "An introduction to OpenMC for a general scientific audience, demonstrated on a TRIGA Mark&nbsp;II model.", "Scientific seminar, CGEA, Kinshasa"),
 ]
 
@@ -430,7 +447,7 @@ def build_index():
       <span class="eyebrow">Reactor physics &middot; Monte Carlo neutronics</span>
       <h1>Modelling research reactors to make nuclear energy <em>safer</em> and better understood.</h1>
       <p class="lead">I am a nuclear scientist working on reactor kinetics, neutronic analysis, reactor design and nuclear materials, with work published in <i>Annals of Nuclear Energy</i>, the <i>Journal of Nuclear Materials</i> and the ASME <i>Journal of Nuclear Engineering and Radiation Science</i>.</p>
-      <p>My work centres on the TRICO&nbsp;II (TRIGA Mark&nbsp;II) research reactor of the Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique in Kinshasa: start-up and shutdown behaviour, void reactivity feedback, neutron-absorbing materials for its control rods, and how fuel density and <sup>235</sup>U enrichment drive criticality. My main tools are the Monte Carlo codes OpenMC and MCNP5. I am currently an MPhil candidate in Nuclear Science &amp; Technology at the University of Ghana on an AFRA/IAEA fellowship, preparing for doctoral research in nuclear engineering.</p>
+      <p>My work centres on the TRICO&nbsp;II (TRIGA Mark&nbsp;II) research reactor of the Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique in Kinshasa: start-up and shutdown behaviour, void reactivity feedback, neutron-absorbing materials for its control rods, and how fuel density and <sup>235</sup>U enrichment drive criticality. My main tools are the Monte Carlo codes OpenMC and MCNP (MCNP6.3). I am currently an MPhil candidate in Nuclear Sciences and Technology (Nuclear Engineering option) at the University of Ghana on an AFRA/IAEA fellowship, where my thesis research continues to focus on the TRICO&nbsp;II reactor.</p>
       <div class="btns">
         <a href="research.html" class="btn btn--primary">Publications {I['arrow']}</a>
         <a href="{CV}" class="btn btn--ghost">{I['mail']} Request my CV</a>
@@ -441,6 +458,11 @@ def build_index():
         <div><b>{N_JOURNAL}</b><span>Nuclear journal articles</span></div>
         <div><b>{N_COLLAB}</b><span>Collaborative articles</span></div>
         <div><b>{len(SEMINARS)}</b><span>Seminars given</span></div>
+      </div>
+
+      <div class="block">
+        <h2>Current research</h2>
+        {current_block(full=False)}
       </div>
 
       <div class="block">
@@ -489,7 +511,7 @@ def build_index():
 </section>
 """
     page("index.html", "Elie Mweze Biayi — Nuclear Science & Technology",
-         "Elie Mweze Biayi — nuclear scientist and MPhil researcher (University of Ghana, AFRA/IAEA fellow) working on reactor kinetics, neutronic analysis, reactor design and nuclear fuel materials with OpenMC and MCNP5.",
+         "Elie Mweze Biayi — nuclear scientist and MPhil researcher (University of Ghana, AFRA/IAEA fellow) working on reactor kinetics, neutronic analysis, reactor design and nuclear fuel materials with OpenMC and MCNP.",
          body)
 
 # ================================================================= RESEARCH
@@ -504,11 +526,14 @@ def build_research():
         "Research")
     body += f"""<section class="section">
   <div class="wrap">
-    <div class="section__head"><div><span class="eyebrow">Core domain</span><h2>Nuclear Science &amp; Technology &mdash; research areas</h2>
+    <div id="current" class="section__head"><div><span class="eyebrow">Current research</span><h2>MPhil project, University of Ghana</h2></div></div>
+    {current_block(full=True)}
+
+    <div class="section__head" style="margin-top:3rem"><div><span class="eyebrow">Core domain</span><h2>Nuclear Science &amp; Technology &mdash; research areas</h2>
       <p>Choose an area to filter the publications and theses below.</p></div></div>
     <div class="areas">
       {area("kinetics", "a_kin", "Reactor kinetics", "Start-up, shutdown and time-dependent reactivity behaviour.")}
-      {area("neutronics", "a_neu", "Neutronic analysis", "Monte Carlo transport with OpenMC &amp; MCNP5: k<sub>eff</sub>, reactivity coefficients, V&amp;V.")}
+      {area("neutronics", "a_neu", "Neutronic analysis", "Monte Carlo transport with OpenMC &amp; MCNP: k<sub>eff</sub>, reactivity coefficients, V&amp;V.")}
       {area("design", "a_des", "Reactor design &amp; safety", "Core configurations, enrichment and inherent safety feedback.")}
       {area("materials", "a_mat", "Nuclear materials &amp; fuel", "Control-rod absorbers (B<sub>4</sub>C, B, Cd, GaAs), U-ZrH fuel density and <sup>235</sup>U enrichment.")}
     </div>
@@ -581,7 +606,7 @@ def build_research():
 </section>
 """
     page("research.html", "Research & Publications — Elie Mweze Biayi",
-         "Publications of Elie Mweze Biayi, classified by area: reactor kinetics, neutronic analysis, reactor design and nuclear materials (TRICO II / TRIGA Mark II, OpenMC, MCNP5), plus interdisciplinary collaborations, theses and seminars.",
+         "Publications of Elie Mweze Biayi, classified by area: reactor kinetics, neutronic analysis, reactor design and nuclear materials (TRICO II / TRIGA Mark II, OpenMC, MCNP), plus interdisciplinary collaborations, theses and seminars.",
          body)
 
 # ================================================================= ABOUT
@@ -592,21 +617,21 @@ def build_about():
   <div class="wrap two">
     <div class="prose reveal">
       <p>My fascination with nuclear physics began not in a classroom, but with a deep curiosity about the fundamental forces that power our universe. That curiosity carried me from the Complexe Scolaire de Bunia to nuclear-reactor research at the University of Kinshasa.</p>
-      <p>My path started with a BSc in Chemistry-Biology, where I first learned to handle and measure radioactive isotopes such as I-131. That hands-on experience made me want to go deeper. I then earned a Bachelor&rsquo;s degree in Nuclear Chemistry, where I built my first computational model of a nuclear reactor with MCNP5. That was the moment simulation became my craft.</p>
+      <p>My path started with a BSc in Chemistry-Biology, where I first learned to handle and measure radioactive isotopes such as I-131. That hands-on experience made me want to go deeper. I then earned a Bachelor&rsquo;s degree in Nuclear Chemistry, where I built my first computational model of a nuclear reactor with MCNP. That was the moment simulation became my craft.</p>
       <blockquote>&ldquo;I don&rsquo;t just want to read about reactors &mdash; I want to model them, validate them, and help make them safer.&rdquo;</blockquote>
       <p>That passion for modelling matured through a series of internships at the Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique (CGEA). I was not only learning theory: I wrote Python tools to analyse burnup data and optimised core configurations for the TRICO&nbsp;II reactor, while teaching the next generation as a Teaching Assistant.</p>
-      <p>Today I am pursuing an MPhil in Nuclear Science &amp; Technology at the University of Ghana as an AFRA/IAEA fellow, and in 2026 I completed the IEEE-NPSS Nuclear Engineering Summer School. My next step is a PhD in nuclear engineering. I am driven by the challenge of making nuclear energy safer and more efficient, with one goal in view: to become a leading research engineer for the next generation of nuclear technology.</p>
+      <p>Today I am pursuing an MPhil in Nuclear Sciences and Technology (Nuclear Engineering option) at the University of Ghana as an AFRA/IAEA fellow. My thesis research continues to focus on the TRICO&nbsp;II reactor. In 2026 I also completed the IEEE-NPSS Nuclear Engineering Summer School. My next step is a PhD in nuclear engineering. I am driven by the challenge of making nuclear energy safer and more efficient, with one goal in view: to become a leading research engineer for the next generation of nuclear technology.</p>
     </div>
     <aside class="card reveal">
       <h3>At a glance</h3>
       <ul class="kv">
         <li><span>Based in</span><b>Accra, Ghana</b></li>
         <li><span>From</span><b>Kinshasa, DR Congo</b></li>
-        <li><span>Position</span><b>MPhil candidate</b></li>
+        <li><span>Position</span><b>MPhil candidate (Nuclear Eng.)</b></li>
         <li><span>Institution</span><b>University of Ghana</b></li>
         <li><span>Funding</span><b>AFRA/IAEA fellowship</b></li>
         <li><span>Reactor</span><b>TRICO&nbsp;II / TRIGA Mk&nbsp;II</b></li>
-        <li><span>Codes</span><b>OpenMC &middot; MCNP5</b></li>
+        <li><span>Codes</span><b>OpenMC &middot; MCNP</b></li>
         <li><span>Languages</span><b>FR &middot; Lingala &middot; Swahili &middot; EN</b></li>
       </ul>
       <div class="btns" style="margin-top:1.2rem"><a class="btn btn--primary" href="{CV}">Request my CV {I['arrow']}</a></div>
@@ -632,14 +657,15 @@ def build_education():
   <div class="wrap">
     <h2 class="rule-title">Degrees</h2>
     <ul class="timeline">
-      {tl("12/2025 &ndash; present", "Accra, Ghana", "MPhil, Nuclear Science &amp; Technology", "University of Ghana &middot; AFRA/IAEA fellowship",
-          ["Graduate research training in nuclear science and technology, funded by a two-year AFRA/IAEA fellowship, as a step towards a PhD in nuclear engineering."], True)}
+      {tl("12/2025 &ndash; present", "Accra, Ghana", "MPhil, Nuclear Sciences and Technology (Nuclear Engineering option)", "School of Nuclear and Allied Sciences, University of Ghana &middot; AFRA/IAEA fellowship",
+          ["Supervisors: Dr. Emmanuel Kwesi Boafo (University of Ghana) and Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa).",
+           "Thesis research (in progress): Monte Carlo neutronic analysis of the TRICO&nbsp;II research reactor."], True)}
       {tl("11/2022 &ndash; 11/2025", "Kinshasa, DRC", "Diploma of Advanced Studies (DEA)", "University of Kinshasa &middot; Supervisor: Prof. J. Muswema",
           ["Research on how fuel choices determine whether a reactor can sustain a chain reaction, which matters for both design and safety.",
-           "Thesis: Influence of U-ZrH<sub>1.6</sub> density on the criticality parameters of the TRICO&nbsp;II reactor, using MCNP5 and OpenMC."])}
+           "Thesis: Influence of U-ZrH<sub>1.6</sub> density on the criticality parameters of the TRICO&nbsp;II reactor, using MCNP and OpenMC."])}
       {tl("2019 &ndash; 2020", "Kinshasa, DRC", "Bachelor&rsquo;s degree, Nuclear Chemistry (Bac+5)", "University of Kinshasa &middot; Supervisor: Prof. J. Muswema",
           ["A first full reactor model, and a first experience of checking a simulation against theory instead of trusting it blindly.",
-           "Thesis: Modelling and calculation of the critical parameters of the TRICO&nbsp;II reactor with MCNP5, validated against an empirical formula."])}
+           "Thesis: Modelling and calculation of the critical parameters of the TRICO&nbsp;II reactor with MCNP, validated against an empirical formula."])}
       {tl("2017 &ndash; 2018", "Kinshasa, DRC", "Graduate in Chemistry (Bac+3)", "University of Kinshasa &middot; Supervisors: Prof. J. Muswema &amp; Mr H. Kadima",
           ["A first experience of gamma spectroscopy, where measuring an isotope mattered for human health.",
            "Thesis: Assay of I-131 by gamma spectroscopy and its importance for diagnosing thyroid disorders."])}
@@ -675,11 +701,11 @@ def build_experience():
       {tl("05/2025 &ndash; 08/2025", "Kinshasa, DRC", "Intern &mdash; Python for burnup analysis", "Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique (CGEA)",
           ["Built a Python descriptor that parses MCNP burnup output files, turning slow manual reading into fast, repeatable processing."])}
       {tl("10/2024 &ndash; 01/2025", "Kinshasa, DRC", "Intern &mdash; Core optimisation", "CGEA",
-          ["Optimisation modelling and simulation of the TRIGA&nbsp;II core configuration using OpenMC and MCNP5."])}
+          ["Optimisation modelling and simulation of the TRIGA&nbsp;II core configuration using OpenMC and MCNP."])}
       {tl("04/2024 &ndash; 07/2024", "Kinshasa, DRC", "Intern &mdash; Reactor modelling", "CGEA",
-          ["Modelled the CGEA TRIGA Mark&nbsp;II reactor in MCNP5: geometry, materials and validation."])}
+          ["Modelled the CGEA TRIGA Mark&nbsp;II reactor in MCNP: geometry, materials and validation."])}
       {tl("09/2023 &ndash; 12/2023", "Kinshasa, DRC", "Intern &mdash; Reactor modelling", "CGEA",
-          ["Developed the first MCNP5 representation of the CGEA TRIGA Mark&nbsp;II reactor."])}
+          ["Developed the first MCNP representation of the CGEA TRIGA Mark&nbsp;II reactor."])}
       {tl("06/2023 &ndash; 08/2023", "Kinshasa, DRC", "Research stay", "CGEA",
           ["Documented the CGEA TRIGA Mark&nbsp;II reactor to set the direction of the DEA thesis."])}
     </ul>
@@ -699,7 +725,7 @@ def build_skills():
     body += f"""<section class="section">
   <div class="wrap">
     <div class="grid grid--3">
-      {grp("Reactor simulation &amp; modelling", [("OpenMC", "Advanced", 90), ("MCNP5", "Advanced", 88), ("AutoCAD", "Intermediate", 62)])}
+      {grp("Reactor simulation &amp; modelling", [("OpenMC", "Advanced", 90), ("MCNP (MCNP6.3)", "Advanced", 88), ("AutoCAD", "Intermediate", 62)])}
       {grp("Programming &amp; data", [("Python", "Advanced", 86), ("MATLAB", "Proficient", 72), ("Octave", "Proficient", 70), ("Linux (Ubuntu)", "Daily use", 82)])}
       {grp("Solid-state &amp; materials", [("Quantum ESPRESSO", "Proficient", 70), ("BoltzTraP2", "Proficient", 66)])}
       {grp("Scientific writing &amp; tools", [("LaTeX", "Advanced", 88), ("Microsoft Office", "Proficient", 78)])}
@@ -713,7 +739,7 @@ def build_skills():
 </section>
 """
     page("skills.html", "Skills — Elie Mweze Biayi",
-         "Technical skills of Elie Mweze Biayi: OpenMC, MCNP5, Python, MATLAB, Quantum ESPRESSO, BoltzTraP2, LaTeX; languages French, Lingala, Swahili and English.",
+         "Technical skills of Elie Mweze Biayi: OpenMC, MCNP, Python, MATLAB, Quantum ESPRESSO, BoltzTraP2, LaTeX; languages French, Lingala, Swahili and English.",
          body)
 
 # ================================================================= PROJECTS
@@ -725,7 +751,7 @@ def build_projects():
       <article class="card reveal"><span class="badge badge--journal" style="align-self:flex-start">Flagship</span>
         <h3>TRICO&nbsp;II reactor modelling</h3>
         <p>A full 3D neutronics model of the CGEA/CREN-K TRIGA Mark&nbsp;II, used to compute criticality (k<sub>eff</sub>), void feedback and the effect of fuel density and enrichment on reactor behaviour, cross-validated across two independent codes.</p>
-        <div class="tags"><span class="tag">OpenMC</span><span class="tag">MCNP5</span><span class="tag">k_eff</span><span class="tag">3D geometry</span></div>
+        <div class="tags"><span class="tag">OpenMC</span><span class="tag">MCNP</span><span class="tag">k_eff</span><span class="tag">3D geometry</span></div>
       </article>
       <article class="card reveal"><span class="badge badge--preprint" style="align-self:flex-start">Tooling</span>
         <h3>Python burnup descriptor</h3>
@@ -742,7 +768,7 @@ def build_projects():
 </section>
 """
     page("projects.html", "Projects — Elie Mweze Biayi",
-         "Projects by Elie Mweze Biayi: a 3D OpenMC/MCNP5 model of the TRICO II TRIGA Mark II reactor, a Python MCNP burnup descriptor, and neutron imaging.",
+         "Projects by Elie Mweze Biayi: a 3D OpenMC/MCNP model of the TRICO II TRIGA Mark II reactor, a Python MCNP burnup descriptor, and neutron imaging.",
          body)
 
 # ================================================================= AWARDS / TRAINING

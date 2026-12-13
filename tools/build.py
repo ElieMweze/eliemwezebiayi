@@ -345,9 +345,10 @@ PUBS = [
 
 
 CURRENT = dict(
-    topic="Monte Carlo neutronic analysis of the TRICO II research reactor",
-    prog="MPhil in Nuclear Sciences and Technology (Nuclear Engineering option), School of Nuclear and Allied Sciences, University of Ghana, 2025&ndash;2027",
-    sup="Dr. Emmanuel Kwesi Boafo (University of Ghana) &amp; Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa)",
+    title="Assessing the Restart and Sustainability of the TRICO II Reactor Using High-Fidelity Monte Carlo Tools",
+    inst="School of Nuclear and Allied Sciences, University of Ghana",
+    funding="AFRA/IAEA Fellowship",
+    sup="Dr. Emmanuel Kwesi Boafo (University of Ghana)<br />Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa)",
 )
 
 KIND_BADGE = {"journal": '<span class="badge badge--journal">Journal article</span>',
@@ -357,9 +358,15 @@ KIND_BADGE = {"journal": '<span class="badge badge--journal">Journal article</sp
 
 
 def current_block(full=True):
+    c = CURRENT
     return f'''<article class="cur reveal">
-  <div class="cur__top"><span class="badge badge--new">In progress &middot; 2025&ndash;2027</span></div>
-  <h3 class="cur__title" style="margin:0">{CURRENT["topic"]}</h3>
+  <div class="cur__top"><span class="badge badge--new">In progress &middot; 2025&ndash;2027</span><span class="badge">MPhil research proposal</span></div>
+  <h3 class="cur__title">{c["title"]}</h3>
+  <ul class="kv" style="margin-top:.4rem">
+    <li><span>Institution</span><b>{c["inst"]}</b></li>
+    <li><span>Funding</span><b>{c["funding"]}</b></li>
+    <li><span>Supervisors</span><b>{c["sup"]}</b></li>
+  </ul>
 </article>'''
 
 def esc(s):
@@ -656,7 +663,7 @@ def build_education():
     <ul class="timeline">
       {tl("12/2025 &ndash; present", "Accra, Ghana", "MPhil, Nuclear Sciences and Technology (Nuclear Engineering option)", "School of Nuclear and Allied Sciences, University of Ghana &middot; AFRA/IAEA fellowship",
           ["Supervisors: Dr. Emmanuel Kwesi Boafo (University of Ghana) and Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa).",
-           "Thesis research (in progress): Monte Carlo neutronic analysis of the TRICO&nbsp;II research reactor."], True)}
+           "Thesis (in progress): Assessing the restart and sustainability of the TRICO&nbsp;II reactor using high-fidelity Monte Carlo tools."], True)}
       {tl("11/2022 &ndash; 11/2025", "Kinshasa, DRC", "Diploma of Advanced Studies (DEA)", "University of Kinshasa &middot; Supervisor: Prof. J. Muswema",
           ["Research on how fuel choices determine whether a reactor can sustain a chain reaction, which matters for both design and safety.",
            "Thesis: Influence of U-ZrH<sub>1.6</sub> density on the criticality parameters of the TRICO&nbsp;II reactor, using MCNP and OpenMC."])}

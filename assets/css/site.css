@@ -378,3 +378,5 @@ blockquote{margin:1.6rem 0;padding:1rem 1.4rem;border-left:3px solid var(--chere
 .cur__q{margin:0 0 1rem;padding-left:1.2rem;display:grid;gap:.55rem;color:var(--ink-2);font-size:.94rem}
 .cur__q b{display:block;color:var(--navy);font-weight:600}
 .cur .tags{margin-top:.6rem}
+.cur .kv b .aff{display:block;font-weight:400;font-size:.84rem;color:var(--ink-3);margin:.1rem 0 .45rem}
+.cur .kv b .aff:last-child{margin-bottom:0}

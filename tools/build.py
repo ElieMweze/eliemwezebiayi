@@ -348,7 +348,8 @@ CURRENT = dict(
     title="Assessing the Restart and Sustainability of the TRICO II Reactor Using High-Fidelity Monte Carlo Tools",
     inst="School of Nuclear and Allied Sciences, University of Ghana",
     funding="AFRA/IAEA Fellowship",
-    sup="Dr. Emmanuel Kwesi Boafo (University of Ghana)<br />Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa)",
+    sup=("Dr. Emmanuel Kwesi Boafo<span class=\"aff\">University of Ghana, School of Nuclear and Allied Sciences (UG-SNAS); Ghana Atomic Energy Commission (GAEC)</span>"
+         "Prof. J&eacute;r&eacute;mie Muswema Lunguya<span class=\"aff\">University of Kinshasa (UNIKIN); Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique / Centre R&eacute;gional d&rsquo;&Eacute;tudes Nucl&eacute;aires de Kinshasa (CGEA/CREN-K)</span>"),
 )
 
 KIND_BADGE = {"journal": '<span class="badge badge--journal">Journal article</span>',
@@ -662,7 +663,7 @@ def build_education():
     <h2 class="rule-title">Degrees</h2>
     <ul class="timeline">
       {tl("12/2025 &ndash; present", "Accra, Ghana", "MPhil, Nuclear Sciences and Technology (Nuclear Engineering option)", "School of Nuclear and Allied Sciences, University of Ghana &middot; AFRA/IAEA fellowship",
-          ["Supervisors: Dr. Emmanuel Kwesi Boafo (University of Ghana) and Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa).",
+          ["Supervisors: Dr. Emmanuel Kwesi Boafo (University of Ghana, School of Nuclear and Allied Sciences, UG-SNAS; Ghana Atomic Energy Commission, GAEC) and Prof. J&eacute;r&eacute;mie Muswema Lunguya (University of Kinshasa, UNIKIN; Commissariat G&eacute;n&eacute;ral &agrave; l&rsquo;&Eacute;nergie Atomique / Centre R&eacute;gional d&rsquo;&Eacute;tudes Nucl&eacute;aires de Kinshasa, CGEA/CREN-K).",
            "Thesis (in progress): Assessing the restart and sustainability of the TRICO&nbsp;II reactor using high-fidelity Monte Carlo tools."], True)}
       {tl("11/2022 &ndash; 11/2025", "Kinshasa, DRC", "Diploma of Advanced Studies (DEA)", "University of Kinshasa &middot; Supervisor: Prof. J. Muswema",
           ["Research on how fuel choices determine whether a reactor can sustain a chain reaction, which matters for both design and safety.",

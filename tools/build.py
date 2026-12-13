@@ -310,6 +310,13 @@ PUBS = [
   year    = {2026},
   doi     = {10.59228/rcst.026.v5.i3.306}
 }"""),
+  dict(id="soils", sort="2026-09-30", group="collab", kind="collab", year="2026", when="30 Sep", new=True,
+       title="Caract&eacute;risation physico-chimique par &eacute;tudes granulom&eacute;triques, g&eacute;ochimiques et min&eacute;ralogiques (granulom&eacute;trie laser, XRF, XRD) de sols de la ville de Mbanza-Ngungu pour leur utilisation dans un &eacute;comat&eacute;riau composite",
+       authors=f"B. D. Ngesevua Lukuama <i>et al.</i>, including {MEB}",
+       venue="<em>Revue Congolaise des Sciences &amp; Technologies</em>, vol. 5, no. 3, pp. 946&ndash;966, 2026 (in French). doi: 10.59228/rcst.026.v5.i3.297",
+       abs="<em>Physicochemical characterisation of soils from Mbanza-Ngungu by laser granulometry, X-ray fluorescence and X-ray diffraction, for use in a composite eco-material.</em> Grain-size, geochemical and mineralogical analysis of local soils to assess their suitability as the base of a sustainable composite building material.",
+       topics=["collab"], extra_topics=["Geochemistry", "XRD / XRF", "Eco-materials"],
+       links=[("DOI", "https://doi.org/10.59228/rcst.026.v5.i3.297")]),
   dict(id="nio", sort="2026-05-30", group="collab", kind="collab", year="2026", when="30 May",
        title="Caract&eacute;risation des nanocristaux de NiO synth&eacute;tis&eacute;s par voie sol-gel en pr&eacute;sence de g&eacute;latine et application &agrave; la photod&eacute;gradation du bleu de m&eacute;thyl&egrave;ne",
        authors=f"P. Kavuna Mahuku <i>et al.</i>, including {MEB}",
@@ -398,6 +405,7 @@ def talks_html():
 # ================================================================= HOME
 def build_index():
     selected = sorted([p for p in PUBS if p["group"] == "core"], key=lambda p: p["sort"], reverse=True)
+    collab_sel = sorted([p for p in PUBS if p["group"] == "collab"], key=lambda p: p["sort"], reverse=True)
     body = f"""<section class="hero">
   <div class="wrap hero__grid">
     <aside class="profile">
@@ -431,8 +439,8 @@ def build_index():
       <div class="stats">
         <div><b>{N_PAPERS}</b><span>Publications</span></div>
         <div><b>{N_JOURNAL}</b><span>Nuclear journal articles</span></div>
+        <div><b>{N_COLLAB}</b><span>Collaborative articles</span></div>
         <div><b>{len(SEMINARS)}</b><span>Seminars given</span></div>
-        <div><b>18</b><span>IEEE PDH (2026)</span></div>
       </div>
 
       <div class="block">
@@ -450,6 +458,7 @@ def build_index():
         <ul class="news">
           <li><time>2026</time><div>Paper on <b>neutron-absorbing materials for the TRICO&nbsp;II control rods</b> (B<sub>4</sub>C, B, Cd, GaAs) accepted in the <i>Journal of Nuclear Materials</i>. <a href="research.html#publications">Read</a></div></li>
           <li><time>2026</time><div>The <b>void reactivity coefficient</b> study of TRICO&nbsp;II is now published in <i>Annals of Nuclear Energy</i>. <a href="research.html#publications">Read</a></div></li>
+          <li><time>Sep 2026</time><div>Co-authored an article on <b>Mbanza-Ngungu soils for composite eco-materials</b> (XRD, XRF, laser granulometry) in the <i>Revue Congolaise des Sciences &amp; Technologies</i>. <a href="research.html#collaborations">See</a></div></li>
           <li><time>Jul 2026</time><div>Completed the <b>IEEE-NPSS Nuclear Engineering Summer School</b> (18 Professional Development Hours). <a href="awards.html#summer-school">Details</a></div></li>
           <li><time>Jul 2026</time><div>Co-authored an article on <b>biosynthesised silver nanoparticles</b> in the <i>Revue Congolaise des Sciences &amp; Technologies</i>. <a href="research.html#collaborations">See</a></div></li>
           <li><time>Jun 2026</time><div>New preprint on an <b>empirical k<sub>eff</sub>&ndash;enrichment formula</b> for TRICO&nbsp;II. <a href="research.html#publications">Read</a></div></li>
@@ -465,6 +474,15 @@ def build_index():
           {''.join(render_pub(p, compact=True) for p in selected)}
         </ul>
         <p style="margin-top:1rem"><a href="research.html">All publications, theses and talks &rarr;</a></p>
+      </div>
+
+      <div class="block">
+        <h2>Interdisciplinary collaborations</h2>
+        <p class="muted" style="margin-top:-.4rem">Co-authored articles with chemistry and materials-science colleagues at the University of Kinshasa: nanomaterials, photocatalysis, antibacterial applications and geomaterials.</p>
+        <ul class="pubs">
+          {''.join(render_pub(p, compact=True) for p in collab_sel)}
+        </ul>
+        <p style="margin-top:1rem"><a href="research.html#collaborations">All interdisciplinary collaborations &rarr;</a></p>
       </div>
     </div>
   </div>
@@ -535,11 +553,11 @@ def build_research():
       <div class="domain__head">
         <div><span class="eyebrow">II &middot; Other collaborations</span>
           <h2>Interdisciplinary collaborations</h2>
-          <p>Co-authored work outside reactor physics with colleagues in chemistry and materials science at the University of Kinshasa: nanomaterials, photocatalysis and antibacterial applications.</p></div>
+          <p>Co-authored work outside reactor physics with colleagues in chemistry and materials science at the University of Kinshasa: nanomaterials, photocatalysis, antibacterial applications and geomaterials.</p></div>
         <div class="btns"><span class="badge badge--collab">{N_COLLAB} articles</span></div>
       </div>
       <ul class="pubs">
-        {''.join(render_pub(p) for p in collab)}
+        {''.join(render_pub(p) for p in sorted(collab, key=lambda p: p['sort'], reverse=True))}
       </ul>
       <p class="empty-note">No collaboration in this area.</p>
     </div>
